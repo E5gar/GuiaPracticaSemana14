@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}{{ product.nombre }} | Impres3DTech{% endblock %}
+{% block content %}
+<section class="page-head page-head--compact">
+  <div class="container">
+    <nav class="crumbs" aria-label="Ruta">
+      <a href="{% url 'index' %}">Inicio</a>
+      <i data-lucide="chevron-right"></i>
+      <a href="{% url 'catalog' %}?categoria={{ product.categoria }}">{{ product.get_categoria_display }}</a>
+    </nav>
+  </div>
+</section>
+<section class="detail">
+  <div class="container detail__grid">
+    <div class="detail__media">
+      {% if product.imagen_url %}<img src="{{ product.imagen_url }}" alt="Lorem ipsum dolor">{% endif %}
+    </div>
+    <div class="detail__info">
+      <span class="chip tone-{{ product.categoria }}"><i data-lucide="{{ icon }}"></i>{{ product.get_categoria_display }}</span>
+      <h1 class="detail__title">{{ product.nombre }}</h1>
+      <p class="detail__price">S/ {{ product.precio|floatformat:"2u" }}</p>
+      <p class="detail__desc">{{ product.descripcion|linebreaksbr }}</p>
+
+      <div class="stock-box">
+        <div class="stock-box__row">
+          <span>Disponibilidad</span>
+          {% if product.stock == 0 %}
+            <span class="badge badge--out">Agotado</span>
+          {% elif product.stock_bajo %}
+            <span class="badge badge--low">Últimas {{ product.stock }} unidades</span>
+          {% else %}
+            <span class="badge badge--ok">{{ product.stock }} unidades en stock</span>
+          {% endif %}
+        </div>
+        <div class="meter"><span style="width: {{ product.nivel }}%"></span></div>
+      </div>
+
+      <div class="buy-row">
+        <div class="stepper">
+          <button type="button" data-step="-1" aria-label="Disminuir"><i data-lucide="minus"></i></button>
+          <input id="qtyInput" type="number" min="1" max="{{ product.stock }}" value="1" {% if not product.en_stock %}disabled{% endif %}>
+          <button type="button" data-step="1" aria-label="Aumentar"><i data-lucide="plus"></i></button>
+        </div>
+        <button type="button" class="btn btn-primary" data-add-to-cart data-qty-input="#qtyInput"
+          data-id="{{ product.pk }}" data-name="{{ product.nombre }}" data-price="{{ product.precio|floatformat:'2u' }}"
+          data-image="{{ product.imagen_url }}" data-stock="{{ product.stock }}" data-url="{% url 'product_detail' product.pk %}"
+          {% if not product.en_stock %}disabled{% endif %}>
+          <i data-lucide="shopping-cart"></i>
+          Agregar al carrito
+        </button>
+      </div>
+
+      <dl class="spec-list">
+        <div><dt>Referencia</dt><dd>I3D-{{ product.pk|stringformat:"04d" }}</dd></div>
+        <div><dt>Categoría</dt><dd>{{ product.get_categoria_display }}</dd></div>
+        <div><dt>Ingreso al catálogo</dt><dd>{{ product.creado|date:"d/m/Y" }}</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+{% if related %}
+<section class="section section--alt">
+  <div class="container">
+    <div class="section__head">
+      <p class="eyebrow">Complementa tu compra</p>
+      <h2>Más de {{ product.get_categoria_display|lower }}.</h2>
+    </div>
+    <div class="product-grid">
+      {% for item in related %}
+        {% include "partials/product_card.html" with p=item %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}
