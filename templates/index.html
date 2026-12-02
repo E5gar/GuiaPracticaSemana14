@@ -1,0 +1,234 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div class="hero__grid-bg"></div>
+  <div class="container hero__inner">
+    <div class="hero__copy">
+      <p class="eyebrow">Insumos maker con stock real</p>
+      <h1>Del archivo STL al prototipo, sin esperar el envío.</h1>
+      <p class="hero__lead">Filamentos técnicos, resinas, boquillas, placas IoT y kits robóticos ya armados. Cada producto muestra cuántas unidades quedan antes de que lo agregues.</p>
+      <div class="hero__actions">
+        <a class="btn btn-primary" href="{% url 'catalog' %}">Explorar catálogo</a>
+        <a class="btn btn-ghost" href="#calculadora">Calcular mi filamento</a>
+      </div>
+      <dl class="hero__stats">
+        <div><dt>Referencias</dt><dd>{{ total_products }}</dd></div>
+        <div><dt>Unidades en estante</dt><dd>{{ total_stock }}</dd></div>
+        <div><dt>Familias</dt><dd>{{ categories|length }}</dd></div>
+      </dl>
+    </div>
+    <div class="hero__visual">
+      <figure class="hero__photo hero__photo--main">
+        <img src="https://images.unsplash.com/photo-1631281956016-3cdc1b2fe5fb?auto=format&fit=crop&w=1000&q=70" alt="Lorem ipsum dolor">
+      </figure>
+      <figure class="hero__photo hero__photo--side">
+        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=70" alt="Lorem ipsum dolor">
+      </figure>
+      {% if spotlight %}
+      <div class="float-card float-card--stock">
+        <span class="float-card__label">Bobina destacada</span>
+        <strong>{{ spotlight.nombre }}</strong>
+        <div class="meter"><span style="width: {{ spotlight.nivel }}%"></span></div>
+        <small>{{ spotlight.stock }} unidades disponibles</small>
+      </div>
+      {% endif %}
+      <div class="float-card float-card--chip">
+        <i data-lucide="package-check"></i>
+        <div>
+          <strong>Inventario sincronizado</strong>
+          <small>Lo que ves es lo que hay</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="categorias">
+  <div class="container">
+    <div class="section__head" data-reveal>
+      <p class="eyebrow">Categorías</p>
+      <h2>Seis familias, un mismo banco de trabajo.</h2>
+    </div>
+    <div class="category-grid">
+      {% for c in categories %}
+      <a class="category-tile" data-reveal href="{% url 'catalog' %}?categoria={{ c.value }}">
+        <span class="category-tile__icon tone-{{ c.value }}"><i data-lucide="{{ c.icon }}"></i></span>
+        <h3>{{ c.label }}</h3>
+        <p>{{ c.blurb }}</p>
+        <span class="category-tile__foot">{{ c.count }} referencias <i data-lucide="arrow-right"></i></span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt" id="how">
+  <div class="container">
+    <div class="section__head" data-reveal>
+      <p class="eyebrow">Cómo funciona</p>
+      <h2>Tres pasos. Un prototipo en tus manos.</h2>
+    </div>
+    <div class="steps">
+      <article class="step" data-reveal>
+        <span class="step__num">01</span>
+        <span class="step__icon tone-filamento"><i data-lucide="search"></i></span>
+        <h3>Elige el insumo</h3>
+        <p>Filtra por familia, material o diámetro y compara precios sin salir del catálogo.</p>
+      </article>
+      <article class="step" data-reveal>
+        <span class="step__num">02</span>
+        <span class="step__icon tone-microcontrolador"><i data-lucide="gauge"></i></span>
+        <h3>Confirma el stock</h3>
+        <p>Cada ficha muestra las unidades reales. El carrito nunca te deja pedir más de lo que existe.</p>
+      </article>
+      <article class="step" data-reveal>
+        <span class="step__num">03</span>
+        <span class="step__icon tone-kit_robotico"><i data-lucide="wrench"></i></span>
+        <h3>Arma y prueba</h3>
+        <p>Recibe piezas y placas compatibles entre sí para pasar del boceto al funcionamiento en un día.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="destacados">
+  <div class="container">
+    <div class="section__row" data-reveal>
+      <div class="section__head">
+        <p class="eyebrow">En el estante</p>
+        <h2>Lo que más sale esta semana.</h2>
+      </div>
+      <a class="btn btn-ghost" href="{% url 'catalog' %}">Ver todo el catálogo</a>
+    </div>
+    <div class="product-grid">
+      {% for item in featured %}
+        {% include "partials/product_card.html" with p=item %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt" id="calculadora">
+  <div class="container">
+    <div class="section__head" data-reveal>
+      <p class="eyebrow">Calculadora de consumo</p>
+      <h2>Cuánto filamento necesita tu lote.</h2>
+    </div>
+    <div class="calc" id="calculator" data-reveal>
+      <div class="calc__panel">
+        <div class="field">
+          <label for="calcMaterial">Material</label>
+          <select id="calcMaterial" class="select">
+            <option value="65">PLA estándar · S/ 65 por kg</option>
+            <option value="78" selected>PETG · S/ 78 por kg</option>
+            <option value="72">ABS · S/ 72 por kg</option>
+            <option value="120">TPU flexible · S/ 120 por kg</option>
+            <option value="125">PETG carbono · S/ 125 por kg</option>
+          </select>
+        </div>
+        <div class="field">
+          <div class="field__row"><label for="calcWeight">Peso por pieza</label><output id="calcWeightOut">45 g</output></div>
+          <input id="calcWeight" type="range" min="5" max="500" step="5" value="45">
+        </div>
+        <div class="field">
+          <div class="field__row"><label for="calcPieces">Cantidad de piezas</label><output id="calcPiecesOut">12</output></div>
+          <input id="calcPieces" type="range" min="1" max="100" step="1" value="12">
+        </div>
+        <div class="field">
+          <div class="field__row"><label for="calcWaste">Margen por soportes y fallos</label><output id="calcWasteOut">10 %</output></div>
+          <input id="calcWaste" type="range" min="0" max="30" step="1" value="10">
+        </div>
+      </div>
+      <div class="calc__result">
+        <span class="eyebrow">Necesitas</span>
+        <div class="calc__big"><span id="resGrams">0</span><small>gramos</small></div>
+        <dl class="calc__list">
+          <div><dt>Bobinas de 1 kg</dt><dd id="resSpools">0</dd></div>
+          <div><dt>Sobrante en la última bobina</dt><dd id="resLeft">0 g</dd></div>
+          <div><dt>Costo estimado de material</dt><dd id="resCost">S/ 0.00</dd></div>
+        </dl>
+        <a class="btn btn-primary" href="{% url 'catalog' %}?categoria=filamento">
+          Ver filamentos
+          <i data-lucide="arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--feature" id="features">
+  <div class="container">
+    <div class="section__head" data-reveal>
+      <p class="eyebrow">Hecho para el laboratorio</p>
+      <h2>Pensado para quien prototipa a ritmo de semestre.</h2>
+    </div>
+    <div class="feature-grid">
+      <article class="feature" data-reveal>
+        <span class="feature__icon tone-filamento"><i data-lucide="layers"></i></span>
+        <h3>Stock visible</h3>
+        <p>Las unidades de cada producto salen directo del inventario. Sin promesas de reposición.</p>
+      </article>
+      <article class="feature" data-reveal>
+        <span class="feature__icon tone-kit_robotico"><i data-lucide="bot"></i></span>
+        <h3>Kits ya impresos</h3>
+        <p>Brazos, chasis y pinzas ensamblados para que dediques el tiempo a programar.</p>
+      </article>
+      <article class="feature" data-reveal>
+        <span class="feature__icon tone-sensor"><i data-lucide="wifi"></i></span>
+        <h3>Compatibilidad IoT</h3>
+        <p>Sensores y placas elegidos para funcionar juntos a 3.3 V sin adaptadores extra.</p>
+      </article>
+      <article class="feature feature--wide" data-reveal>
+        <span class="feature__icon tone-resina"><i data-lucide="heart-pulse"></i></span>
+        <h3>Estado del servicio en vivo</h3>
+        <p>Esta tarjeta consulta el endpoint de salud y muestra qué contenedor te respondió.</p>
+        <pre class="health" id="healthOutput" data-url="{% url 'health' %}">consultando...</pre>
+      </article>
+      <article class="feature" data-reveal>
+        <span class="feature__icon tone-boquilla"><i data-lucide="graduation-cap"></i></span>
+        <h3>Para estudiantes</h3>
+        <p>Cantidades pequeñas y precios pensados para proyectos de curso y de tesis.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="container faq">
+    <div class="section__head" data-reveal>
+      <p class="eyebrow">Preguntas frecuentes</p>
+      <h2>Respuestas claras antes de comprar.</h2>
+    </div>
+    <div class="faq__list" data-reveal>
+      <details>
+        <summary>Qué significa que el stock sea real<i data-lucide="chevron-down" class="faq__icon"></i></summary>
+        <p>Cada producto lleva un contador de unidades en la base de datos. Si queda una sola, así lo verás, y si llega a cero el botón de compra se desactiva.</p>
+      </details>
+      <details>
+        <summary>Los filamentos sirven para cualquier impresora<i data-lucide="chevron-down" class="faq__icon"></i></summary>
+        <p>Todos los filamentos son de 1.75 mm. Los materiales como TPU o los reforzados con carbono indican en su ficha si piden extrusor directo o boquilla endurecida.</p>
+      </details>
+      <details>
+        <summary>Qué incluyen los kits robóticos<i data-lucide="chevron-down" class="faq__icon"></i></summary>
+        <p>Las piezas vienen impresas y ensambladas con sus servomotores o tornillería. La electrónica de control se elige aparte entre las placas del catálogo.</p>
+      </details>
+      <details>
+        <summary>Puedo guardar mi carrito sin crear cuenta<i data-lucide="chevron-down" class="faq__icon"></i></summary>
+        <p>Sí. El carrito se guarda en tu navegador y se mantiene al cerrar la pestaña, hasta que lo vacíes o borres los datos del sitio.</p>
+      </details>
+      <details>
+        <summary>Cómo funciona el tema claro y oscuro<i data-lucide="chevron-down" class="faq__icon"></i></summary>
+        <p>Usa el botón de la barra superior. El sitio recuerda tu elección y, la primera vez, respeta la preferencia de tu sistema operativo.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="container cta__inner" data-reveal>
+    <h2>Tu próximo prototipo ya está en el estante.</h2>
+    <p>Revisa el inventario completo y arma tu lista de insumos en minutos.</p>
+    <a class="btn btn-primary" href="{% url 'catalog' %}">Ir al catálogo</a>
+  </div>
+</section>
+{% endblock %}
