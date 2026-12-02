@@ -1,0 +1,20 @@
+<div class="drawer-overlay" id="drawerOverlay" data-cart-close></div>
+<aside class="drawer" id="cartDrawer" aria-label="Carrito de compras">
+  <div class="drawer__head">
+    <h3>Tu carrito</h3>
+    <button type="button" class="icon-btn" data-cart-close aria-label="Cerrar carrito">
+      <i data-lucide="x"></i>
+    </button>
+  </div>
+  <ul class="cart-list drawer__list" id="cartDrawerItems"></ul>
+  <div class="drawer__foot">
+    <div class="drawer__total">
+      <span>Subtotal</span>
+      <strong id="cartDrawerTotal">S/ 0.00</strong>
+    </div>
+    <a class="btn btn-primary btn-block" href="{% url 'cart' %}">
+      Ver carrito completo
+      <i data-lucide="arrow-right"></i>
+    </a>
+  </div>
+</aside>

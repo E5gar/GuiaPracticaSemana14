@@ -1,0 +1,42 @@
+{% load static %}
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <a class="brand" href="{% url 'index' %}">
+        <span class="brand__mark"><i data-lucide="box"></i></span>
+        <span>Impres3D<b>Tech</b></span>
+      </a>
+      <p>
+        Insumos de impresión 3D, electrónica IoT y kits robóticos para makers, estudiantes de
+        ingeniería y prototipado rápido.
+      </p>
+      <div class="footer__logos">
+        <span class="logo-tile"
+          ><img src="{% static 'img/icon-uncp.png' %}" alt="Lorem ipsum dolor"
+        /></span>
+        <span class="logo-tile"
+          ><img src="{% static 'img/icon-fis.png' %}" alt="Lorem ipsum dolor"
+        /></span>
+      </div>
+    </div>
+    <div class="footer__col">
+      <h4>Tienda</h4>
+      <a href="{% url 'catalog' %}">Catálogo</a>
+      <a href="{% url 'catalog' %}?categoria=filamento">Filamentos</a>
+      <a href="{% url 'catalog' %}?categoria=microcontrolador">Microcontroladores</a>
+      <a href="{% url 'cart' %}">Carrito</a>
+    </div>
+    <div class="footer__col">
+      <h4>Servicio</h4>
+      <a href="/api/products/">API de productos</a>
+      <a href="{% url 'health' %}">Estado del servicio</a>
+      <a href="/admin/">Panel de inventario</a>
+    </div>
+  </div>
+  <div class="container footer__bottom">
+    <span>© 2026 Impres3DTech. Desarrollo de Aplicaciones Web.</span>
+    <span>Universidad Nacional del Centro del Perú</span>
+    <span>Facultad de Ingeniería de Sistemas</span>
+    <span>Gago Uribe Edgar Robert</span>
+  </div>
+</footer>

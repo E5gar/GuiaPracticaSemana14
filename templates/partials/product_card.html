@@ -1,0 +1,27 @@
+<article class="product-card">
+  <a class="product-card__media" href="{% url 'product_detail' p.pk %}">
+    {% if p.imagen_url %}<img src="{{ p.imagen_url }}" alt="Lorem ipsum dolor" loading="lazy">{% endif %}
+    <span class="chip tone-{{ p.categoria }}">{{ p.get_categoria_display }}</span>
+  </a>
+  <div class="product-card__body">
+    <h3><a href="{% url 'product_detail' p.pk %}">{{ p.nombre }}</a></h3>
+    <p class="product-card__desc">{{ p.descripcion|truncatechars:86 }}</p>
+    <div class="product-card__meta">
+      <span class="price">S/ {{ p.precio|floatformat:"2u" }}</span>
+      {% if p.stock == 0 %}
+        <span class="badge badge--out">Agotado</span>
+      {% elif p.stock_bajo %}
+        <span class="badge badge--low">Quedan {{ p.stock }}</span>
+      {% else %}
+        <span class="badge badge--ok">{{ p.stock }} en stock</span>
+      {% endif %}
+    </div>
+    <button type="button" class="btn btn-primary btn-sm btn-block" data-add-to-cart
+      data-id="{{ p.pk }}" data-name="{{ p.nombre }}" data-price="{{ p.precio|floatformat:'2u' }}"
+      data-image="{{ p.imagen_url }}" data-stock="{{ p.stock }}" data-url="{% url 'product_detail' p.pk %}"
+      {% if not p.en_stock %}disabled{% endif %}>
+      <i data-lucide="shopping-cart"></i>
+      Agregar al carrito
+    </button>
+  </div>
+</article>

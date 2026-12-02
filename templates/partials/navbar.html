@@ -1,0 +1,38 @@
+{% url 'index' as index_url %}
+{% url 'catalog' as catalog_url %}
+<nav class="nav" id="navbar">
+  <div class="container nav__inner">
+    <a class="brand" href="{{ index_url }}">
+      <span class="brand__mark"><i data-lucide="box"></i></span>
+      <span>Impres3D<b>Tech</b></span>
+    </a>
+    <ul class="nav__links">
+      <li><a href="{{ index_url }}" class="{% if request.path == index_url %}is-active{% endif %}">Inicio</a></li>
+      <li><a href="{{ catalog_url }}" class="{% if request.path == catalog_url %}is-active{% endif %}">Catálogo</a></li>
+      <li><a href="{{ index_url }}#how">Cómo funciona</a></li>
+      <li><a href="{{ index_url }}#calculadora">Calculadora</a></li>
+      <li><a href="{{ index_url }}#faq">Preguntas</a></li>
+    </ul>
+    <div class="nav__actions">
+      <button type="button" class="icon-btn" data-theme-toggle aria-label="Cambiar tema">
+        <i data-lucide="moon" class="icon-moon"></i>
+        <i data-lucide="sun" class="icon-sun"></i>
+      </button>
+      <button type="button" class="icon-btn" data-cart-open aria-label="Abrir carrito">
+        <i data-lucide="shopping-cart"></i>
+        <span class="badge-count" data-cart-count hidden>0</span>
+      </button>
+      <button type="button" class="icon-btn menu-btn" id="menuToggle" aria-label="Abrir menú">
+        <i data-lucide="menu"></i>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="{{ index_url }}">Inicio</a>
+    <a href="{{ catalog_url }}">Catálogo</a>
+    <a href="{{ index_url }}#how">Cómo funciona</a>
+    <a href="{{ index_url }}#calculadora">Calculadora</a>
+    <a href="{{ index_url }}#faq">Preguntas</a>
+    <a href="{% url 'cart' %}">Carrito</a>
+  </div>
+</nav>
