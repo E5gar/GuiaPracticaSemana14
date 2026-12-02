@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Catálogo | Impres3DTech{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <p class="eyebrow">Catálogo completo</p>
+    <h1 class="page-title">Todo el banco de trabajo, filtrado a tu medida.</h1>
+    <p class="page-lead">Busca por nombre, filtra por familia y ordena por precio o disponibilidad. Los resultados vienen directo de la API de productos.</p>
+  </div>
+</section>
+<section class="catalog">
+  <div class="container">
+    <div class="toolbar">
+      <label class="search">
+        <i data-lucide="search"></i>
+        <input id="searchInput" type="search" placeholder="Buscar por nombre o descripción" autocomplete="off">
+      </label>
+      <select id="orderSelect" class="select" aria-label="Ordenar">
+        <option value="">Orden sugerido</option>
+        <option value="precio">Precio: menor a mayor</option>
+        <option value="-precio">Precio: mayor a menor</option>
+        <option value="nombre">Nombre: A a Z</option>
+        <option value="-stock">Mayor stock</option>
+      </select>
+      <label class="check">
+        <input id="stockOnly" type="checkbox">
+        <span>Solo con stock</span>
+      </label>
+    </div>
+    <div class="filter-row" id="filterRow" data-initial="{{ initial_category }}">
+      <button type="button" class="filter-chip is-active" data-category="">Todo</button>
+      {% for c in categories %}
+      <button type="button" class="filter-chip" data-category="{{ c.value }}">
+        <i data-lucide="{{ c.icon }}"></i>{{ c.label }}<span>{{ c.count }}</span>
+      </button>
+      {% endfor %}
+    </div>
+    <p class="result-count" id="resultCount" aria-live="polite"></p>
+    <div class="product-grid" id="productGrid"
+      data-api-url="{% url 'product-list' %}"
+      data-detail-url="{% url 'product_detail' 0 %}"></div>
+    <div class="empty" id="emptyState" hidden>
+      <i data-lucide="package-open"></i>
+      <h3>Sin coincidencias</h3>
+      <p>Prueba con otra palabra o quita algún filtro.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/catalog.js' %}"></script>{% endblock %}
