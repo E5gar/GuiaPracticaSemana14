@@ -16,6 +16,7 @@ FROM python:3.11-slim AS runtime
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
+    HOME=/tmp \
     PATH="/opt/venv/bin:$PATH"
 
 RUN groupadd --system --gid 1001 app \
